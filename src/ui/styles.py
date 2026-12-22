@@ -214,12 +214,8 @@ div[data-testid="stFileUploaderDeleteBtn"] button svg {{
     fill: var(--dm-text-secondary) !important;
 }}
 
-/* Selectboxes & Inputs */
-div[data-testid="stSelectbox"] div[data-baseweb="select"],
-div[data-testid="stSelectbox"] div[data-baseweb="select"] * {{
-    background-color: var(--dm-bg-card) !important;
-    color: var(--dm-text) !important;
-}}
+/* Selectboxes & Inputs (React Aria ComboBox + BaseWeb fallback) */
+div[data-testid="stSelectbox"] div[role="group"],
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {{
@@ -228,27 +224,37 @@ div[data-baseweb="input"] > div {{
     border-radius: 10px !important;
     color: var(--dm-text) !important;
 }}
+div[data-testid="stSelectbox"] input[role="combobox"],
+div[data-testid="stSelectbox"] button[aria-label="Open"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] *,
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] div,
 div[data-baseweb="input"] input {{
+    background-color: transparent !important;
     color: var(--dm-text) !important;
+    -webkit-text-fill-color: var(--dm-text) !important;
 }}
+div[data-testid="stSelectbox"] svg,
 div[data-baseweb="select"] svg {{
     fill: var(--dm-text-secondary) !important;
     color: var(--dm-text-secondary) !important;
 }}
+.react-aria-Popover,
+div[role="listbox"],
 div[data-baseweb="popover"] > div,
 ul[data-baseweb="menu"] {{
     background-color: var(--dm-bg-card) !important;
     border: 1px solid var(--dm-border) !important;
     color: var(--dm-text) !important;
+    border-radius: 10px !important;
 }}
-li[role="option"] {{
+[role="option"] {{
     background-color: var(--dm-bg-card) !important;
     color: var(--dm-text) !important;
 }}
-li[role="option"]:hover,
-li[role="option"][aria-selected="true"] {{
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
+[role="option"][data-focused="true"] {{
     background-color: var(--dm-bg-subtle) !important;
     color: var(--dm-text) !important;
 }}
