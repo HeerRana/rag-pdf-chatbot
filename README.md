@@ -1,3 +1,12 @@
+---
+title: DocuMind AI
+emoji: 📄
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # DocuMind AI — Intelligent RAG-Based PDF Chatbot
 
 DocuMind AI is a modern, portfolio-grade **Retrieval-Augmented Generation (RAG)** web application built with **Python, LangChain, PyMuPDF, Hugging Face Sentence Transformers, ChromaDB, Google Gemini (with Groq & OpenAI fallback), and Streamlit**.
@@ -141,3 +150,19 @@ pytest -v
 ```
 
 The test suite creates real multi-page PDFs in memory using PyMuPDF, validates error handling (corrupted, empty, non-PDF, image-only), indexes chunks into an isolated temporary ChromaDB instance with Hugging Face embeddings, and verifies grounded retrieval, section summarization, follow-up contextualization, absent-topic refusal, and document deletion.
+
+---
+
+## Deploying to Hugging Face Spaces (Docker, 16 GB Free Tier)
+
+This repository includes a production `Dockerfile` configured for Hugging Face Spaces (Python 3.11, CPU-only PyTorch, non-root UID `1000`, port `7860`) and `.dockerignore`.
+
+1. Create a new Space at https://huggingface.co/spaces and select **Docker** as the Space SDK (**CPU basic · 16 GB**).
+2. In your Space **Settings → Variables and secrets**:
+   - Add Secret: `GOOGLE_API_KEY` = your Gemini API key
+   - Add Variables: `LLM_PROVIDER` = `gemini`, `GEMINI_MODEL` = `gemini-3.5-flash-lite`
+3. Push this repository to your Space remote (using your Hugging Face username and Space name):
+   ```bash
+   git remote add hf https://huggingface.co/spaces/<your-hf-username>/<your-space-name>
+   git push hf main --force
+   ```
