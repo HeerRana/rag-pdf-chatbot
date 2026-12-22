@@ -155,5 +155,3 @@ The test suite creates real multi-page PDFs in memory using PyMuPDF, validates e
    GOOGLE_API_KEY = "your_google_gemini_api_key"
    ```
 4. Click **Deploy**.
-
-*(A production `Dockerfile` is also included for container platforms such as Render, Railway, or Google Cloud Run.)*
