@@ -215,6 +215,12 @@ div[data-testid="stFileUploaderDeleteBtn"] button svg {{
 }}
 
 /* Selectboxes & Inputs */
+div[data-testid="stSelectbox"] div[data-baseweb="select"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] * {{
+    background-color: var(--dm-bg-card) !important;
+    color: var(--dm-text) !important;
+}}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {{
     background-color: var(--dm-bg-card) !important;
@@ -454,6 +460,18 @@ div[data-testid="stPopover"] button svg {{
 }}
 
 /* Popover Body, Status Widget, Alerts & Dialog Modal */
+div[data-testid="stAlert"],
+div[data-testid="stAlertContainer"],
+div[role="alert"] {{
+    background-color: var(--dm-accent-soft) !important;
+    color: var(--dm-text) !important;
+    border: 1px solid var(--dm-border-strong) !important;
+    border-radius: 12px !important;
+}}
+div[data-testid="stAlert"] *,
+div[data-testid="stAlertContainer"] * {{
+    color: var(--dm-text) !important;
+}}
 div[data-testid="stPopoverBody"],
 div[data-testid="stDialog"] div[role="dialog"],
 div[data-testid="stStatusWidget"] {{
