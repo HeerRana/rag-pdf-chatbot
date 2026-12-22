@@ -1,12 +1,3 @@
----
-title: DocuMind AI
-emoji: 📄
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
----
-
 # DocuMind AI — Intelligent RAG-Based PDF Chatbot
 
 DocuMind AI is a modern, portfolio-grade **Retrieval-Augmented Generation (RAG)** web application built with **Python, LangChain, PyMuPDF, Hugging Face Sentence Transformers, ChromaDB, Google Gemini (with Groq & OpenAI fallback), and Streamlit**.
@@ -153,16 +144,16 @@ The test suite creates real multi-page PDFs in memory using PyMuPDF, validates e
 
 ---
 
-## Deploying to Hugging Face Spaces (Docker, 16 GB Free Tier)
+## Deploying for Free (Streamlit Community Cloud)
 
-This repository includes a production `Dockerfile` configured for Hugging Face Spaces (Python 3.11, CPU-only PyTorch, non-root UID `1000`, port `7860`) and `.dockerignore`.
-
-1. Create a new Space at https://huggingface.co/spaces and select **Docker** as the Space SDK (**CPU basic · 16 GB**).
-2. In your Space **Settings → Variables and secrets**:
-   - Add Secret: `GOOGLE_API_KEY` = your Gemini API key
-   - Add Variables: `LLM_PROVIDER` = `gemini`, `GEMINI_MODEL` = `gemini-3.5-flash-lite`
-3. Push this repository to your Space remote (using your Hugging Face username and Space name):
-   ```bash
-   git remote add hf https://huggingface.co/spaces/<your-hf-username>/<your-space-name>
-   git push hf main --force
+1. Push this repository to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **Create app** → select your repository, branch `main`, and main file `app.py`.
+3. Under **Advanced settings**, select **Python 3.11** and paste your **Secrets**:
+   ```toml
+   LLM_PROVIDER = "gemini"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   GOOGLE_API_KEY = "your_google_gemini_api_key"
    ```
+4. Click **Deploy**.
+
+*(A production `Dockerfile` is also included for container platforms such as Render, Railway, or Google Cloud Run.)*

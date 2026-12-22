@@ -12,8 +12,25 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(dotenv_path=PROJECT_ROOT / ".env", override=False)
 
 
-def _get_int(name: str, default: int) -> int:
+def _get_setting(name: str, default: str = "") -> str:
+    """Read setting from environment variables first, then Streamlit secrets if available."""
     raw = os.getenv(name, "").strip()
+    if raw:
+        return raw
+    try:
+        import streamlit as st
+
+        if name in st.secrets:
+            val = str(st.secrets[name]).strip()
+            if val:
+                return val
+    except Exception:
+        pass
+    return default
+
+
+def _get_int(name: str, default: int) -> int:
+    raw = _get_setting(name)
     if not raw:
         return default
     try:
@@ -23,7 +40,7 @@ def _get_int(name: str, default: int) -> int:
 
 
 def _get_float(name: str, default: float) -> float:
-    raw = os.getenv(name, "").strip()
+    raw = _get_setting(name)
     if not raw:
         return default
     try:
@@ -33,7 +50,7 @@ def _get_float(name: str, default: float) -> float:
 
 
 def _clean_secret(name: str) -> str:
-    value = os.getenv(name, "").strip()
+    value = _get_setting(name)
     placeholder_prefixes = ("your_", "sk-your", "gsk_your")
     if not value or value.lower().startswith(placeholder_prefixes):
         return ""
@@ -62,22 +79,22 @@ class AppConfig:
 
     # LLM configuration
     llm_provider: str = field(
-        default_factory=lambda: (os.getenv("LLM_PROVIDER", "gemini").strip().lower() or "gemini")
+        default_factory=lambda: (_get_setting("LLM_PROVIDER", "gemini").lower() or "gemini")
     )
     google_api_key: str = field(default_factory=lambda: _clean_secret("GOOGLE_API_KEY"))
     groq_api_key: str = field(default_factory=lambda: _clean_secret("GROQ_API_KEY"))
     openai_api_key: str = field(default_factory=lambda: _clean_secret("OPENAI_API_KEY"))
 
     gemini_model: str = field(
-        default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+        default_factory=lambda: _get_setting("GEMINI_MODEL", "gemini-3.5-flash-lite")
         or "gemini-3.5-flash-lite"
     )
     groq_model: str = field(
-        default_factory=lambda: os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+        default_factory=lambda: _get_setting("GROQ_MODEL", "llama-3.3-70b-versatile")
         or "llama-3.3-70b-versatile"
     )
     openai_model: str = field(
-        default_factory=lambda: os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        default_factory=lambda: _get_setting("OPENAI_MODEL", "gpt-4o-mini") or "gpt-4o-mini"
     )
     llm_temperature: float = field(default_factory=lambda: _get_float("LLM_TEMPERATURE", 0.2))
 
